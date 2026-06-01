@@ -1,0 +1,16 @@
+import express, { json } from 'express';
+import { movieRouter } from './routes/movies.js';
+import { corsMiddleware } from './middlewares/cors.js';
+
+export const createApp = ({movieModel}) => {
+  const app = express();
+  const PORT = process.env.PORT ?? 3000;
+
+  app.use(json());
+  app.use(corsMiddleware());
+  app.disable('x-powered-by');
+  app.use('/movies', movieRouter({ movieModel }));
+  app.listen(PORT, () => {
+    console.log(`server is listening on port ${PORT}`);
+  });
+}
